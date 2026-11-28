@@ -5,24 +5,40 @@ import Link from 'next/link';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import logo from "@/assets/logo.png"
+import { authClient } from '@/lib/auth-client';
 
 const RegisterPage = () => {
 
     const { register, handleSubmit, formState: { errors } } = useForm()
 
-    const handleRegisterFunc = (data) => {
+    const handleRegisterFunc = async (data) => {
         console.log(data);
+        const { email, name, photo, password } = data;
 
+        const { data:res, error } = await authClient.signUp.email({
+            name: name, // required, The name of the user.
+            email: email, // required, The email address of the user.
+            password: password, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
+            image: photo, // An optional profile image of the user.
+            callbackURL: "/", // An optional URL to redirect to after the user signs up.
+        });
+        console.log(res, error);
+        if(error){
+            alert(error.message);
+        }
+        else if(res){
+            alert('Signup successful');
+        }
     }
 
-    // console.log(watch("email"));
+
 
     return (
         <div className='min-h-[70vh] flex justify-center items-center'>
             <div>
                 <form onSubmit={handleSubmit(handleRegisterFunc)}>
                     <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-                        <Image src={logo} width={200} height={200} alt='Logo' className='mx-auto' loading="eager"/>
+                        <Image src={logo} width={200} height={200} alt='Logo' className='mx-auto' loading="eager" />
                         <h2 className='text-2xl text-center my-5 font-bold'>Register your account</h2>
                         <label className="label">Name</label>
                         <input type="text" className="input" {...register('name', { required: "Name field is required" })} placeholder="Name" />
