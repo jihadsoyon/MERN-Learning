@@ -9,7 +9,7 @@ import { authClient } from '@/lib/auth-client';
 const Navbar = () => {
     const { data: session, isPending } = authClient.useSession()
     const user = session?.user;
-    console.log(user);
+    // console.log(user);
 
     return (
         <div className='flex justify-between items-center container mx-auto my-5'>
