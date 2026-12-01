@@ -2,6 +2,7 @@ import LeftSidebar from '@/components/homepage/news/LeftSidebar';
 import Newscard from '@/components/homepage/news/Newscard';
 import RightSidebar from '@/components/homepage/news/RightSidebar';
 import { getCategories, getNewsByCategoryId } from '@/lib/data';
+import { notFound } from 'next/navigation';
 import React from 'react';
 import { GiEmptyHourglass } from 'react-icons/gi';
 
@@ -13,6 +14,7 @@ const categoryDetails = async ({ params }) => {
 
     const categories = await getCategories();
     const news = await getNewsByCategoryId(id);
+    if(!news) notFound()
 
 
     return (

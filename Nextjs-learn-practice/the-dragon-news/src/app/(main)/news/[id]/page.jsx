@@ -21,6 +21,9 @@ export const generateMetadata = async({params}) => {
 const NewsdetailsPage = async ({ params }) => {
     const { id } = await params;
     const n = await getNewsDetailsById(id);
+        if(!n){
+        notFound()
+    }
     // console.log(n);
     return (
         <div className='w-7/12 mx-auto'>
