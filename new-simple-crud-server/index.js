@@ -1,0 +1,44 @@
+const express = require('express');
+const app = express();
+const cors = require('cors');
+const port = process.env.PORT || 5000;
+const { MongoClient, ServerApiVersion } = require('mongodb');
+
+app.use(cors());
+app.use(express.json());
+
+const uri = `mongodb://newSimpleCrudUser:txpq6s09tfm7F5yQ@ac-enb2kgw-shard-00-00.xpkoyyu.mongodb.net:27017,ac-enb2kgw-shard-00-01.xpkoyyu.mongodb.net:27017,ac-enb2kgw-shard-00-02.xpkoyyu.mongodb.net:27017/?ssl=true&replicaSet=atlas-mneozp-shard-0&authSource=admin`
+
+const client = new MongoClient(uri, {
+    serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+    }
+})
+
+app.get('/', (req, res) => {
+    res.send('New simple crud server is running')
+
+})
+
+
+app.listen(port, () => {
+    console.log(`Simple CRUD server is running on port ${port}`);
+})
+
+
+
+const run = async () => {
+    try {
+        await client.connect();
+        await client.db('admin').command({ ping: 1 });
+        console.log("You successfully connected to MongoDB!");
+    } finally {
+        // await client.close();
+    }
+
+
+}
+
+run().catch(console.dir)
