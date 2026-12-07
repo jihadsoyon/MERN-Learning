@@ -1,13 +1,18 @@
 import React from 'react';
 import { getUsers } from '../lib/data';
 import Userstable from '@/components/Userstable';
+import { deleteuser } from '../lib/actions';
+import AddUserModal from '@/components/AddUserModal';
 
 const UsersPage = async() => {
     const users = await getUsers();
     return (
         <div>
-            <h2>User Management: {users.length}</h2>
-            <Userstable users={users}/>
+            
+            <div className='flex justify-center items-center my-5'>
+                <AddUserModal />
+            </div>
+            <Userstable users={users} deleteUserAction={deleteuser}/>
         </div>
     );
 };

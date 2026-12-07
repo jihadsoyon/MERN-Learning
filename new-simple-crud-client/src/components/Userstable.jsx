@@ -1,8 +1,15 @@
-import { Button, Table } from '@heroui/react';
+"use client"
+
+import { AlertDialog, Button, Table } from '@heroui/react';
 import Link from 'next/link';
 import React from 'react';
 
-const Userstable = ({ users }) => {
+const Userstable = ({ users, deleteUserAction }) => {
+
+    const handleDelete = async(userid) => {
+        await deleteUserAction(userid)
+     
+    }
 
     return (
         <div className='container mx-auto'>
@@ -18,14 +25,43 @@ const Userstable = ({ users }) => {
                         <Table.Body>
                             {
                                 users.map(user => {
-                                  return  (<Table.Row key={user._id}>
+                                    return (<Table.Row key={user._id}>
                                         <Table.Cell>{user.userName}</Table.Cell>
                                         <Table.Cell>{user.role}</Table.Cell>
                                         <Table.Cell>{user.email}</Table.Cell>
                                         <Table.Cell className="">
                                             <Link href={`users/${user._id}`}><Button variant="outline">Details</Button></Link>
                                             <Link href={`users/${user._id}`}><Button variant="secondary">Edit</Button></Link>
-                                            <Link href={`users/${user._id}`}><Button variant="danger">Delete</Button></Link>
+                               
+                                                <AlertDialog>
+                                                    <Button variant="danger">Delete</Button>
+                                                    <AlertDialog.Backdrop>
+                                                        <AlertDialog.Container>
+                                                            <AlertDialog.Dialog className="sm:max-w-[400px]">
+                                                                <AlertDialog.CloseTrigger />
+                                                                <AlertDialog.Header>
+                                                                    <AlertDialog.Icon status="danger" />
+                                                                    <AlertDialog.Heading>Delete user permanently?</AlertDialog.Heading>
+                                                                </AlertDialog.Header>
+                                                                <AlertDialog.Body>
+                                                                    <p>
+                                                                        This will permanently delete <strong>{user.userName}</strong> and all of its
+                                                                        data. This action cannot be undone.
+                                                                    </p>
+                                                                </AlertDialog.Body>
+                                                                <AlertDialog.Footer>
+                                                                    <Button slot="close" variant="tertiary">
+                                                                        Cancel
+                                                                    </Button>
+                                                                    <Button slot="close" variant="danger" onClick={()=> handleDelete(user._id)}>
+                                                                        Delete 
+                                                                    </Button>
+                                                                </AlertDialog.Footer>
+                                                            </AlertDialog.Dialog>
+                                                        </AlertDialog.Container>
+                                                    </AlertDialog.Backdrop>
+                                                </AlertDialog>
+                                       
 
                                         </Table.Cell>
                                     </Table.Row>)

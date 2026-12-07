@@ -34,24 +34,33 @@ const run = async () => {
         await client.connect();
         const db = client.db('simpleCrud');
         const userCollection = db.collection('users');
-        app.get('/users', async(req, res)=> {
-         const cursor = userCollection.find();
-         const result = await cursor.toArray();
-         res.send(result);
+        app.get('/users', async (req, res) => {
+            const cursor = userCollection.find();
+            const result = await cursor.toArray();
+            res.send(result);
 
         });
-        app.get('/users/:id', async(req, res)=> {
+
+        app.get('/users/:id', async (req, res) => {
             const id = req.params.id;
             const query = {
                 _id: new ObjectId(id)
             }
             const user = await userCollection.findOne(query)
 
-            console.log( "usersID", id);
+            console.log("usersID", id);
             res.send(user);
+        });
 
-
+        app.delete('/users/:id', async(req, res) => {
+         const id = req.params.id;
+         const query = {
+            _id: new ObjectId(id)
+         }
+         const result = await userCollection.deleteOne(query);
+         res.send(result);
         })
+
         await client.db('admin').command({ ping: 1 });
         console.log("You successfully connected to MongoDB!");
     } finally {
