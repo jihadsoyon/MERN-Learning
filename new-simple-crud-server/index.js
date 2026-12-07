@@ -52,13 +52,22 @@ const run = async () => {
             res.send(user);
         });
 
-        app.delete('/users/:id', async(req, res) => {
-         const id = req.params.id;
-         const query = {
-            _id: new ObjectId(id)
-         }
-         const result = await userCollection.deleteOne(query);
-         res.send(result);
+        app.post('/users', async (req, res) => {
+            const newUser = req.body;
+            console.log('user about to inserted', newUser);
+            const result = await userCollection.insertOne(newUser);
+            res.send(result);
+
+
+        })
+
+        app.delete('/users/:id', async (req, res) => {
+            const id = req.params.id;
+            const query = {
+                _id: new ObjectId(id)
+            }
+            const result = await userCollection.deleteOne(query);
+            res.send(result);
         })
 
         await client.db('admin').command({ ping: 1 });
