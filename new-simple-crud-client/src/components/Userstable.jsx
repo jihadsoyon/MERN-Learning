@@ -31,7 +31,7 @@ const Userstable = ({ users, deleteUserAction }) => {
                                         <Table.Cell>{user.email}</Table.Cell>
                                         <Table.Cell className="">
                                             <Link href={`users/${user._id}`}><Button variant="outline">Details</Button></Link>
-                                            <Link href={`users/${user._id}`}><Button variant="secondary">Edit</Button></Link>
+                                            <Link href={`users/${user._id}/edit`}><Button variant="secondary">Edit</Button></Link>
                                
                                                 <AlertDialog>
                                                     <Button variant="danger">Delete</Button>
