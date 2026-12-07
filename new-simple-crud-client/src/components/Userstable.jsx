@@ -5,7 +5,7 @@ import React from 'react';
 const Userstable = ({ users }) => {
 
     return (
-        <div>
+        <div className='container mx-auto'>
             <Table>
                 <Table.ScrollContainer>
                     <Table.Content aria-label="Team members" className="min-w-[600px]">
